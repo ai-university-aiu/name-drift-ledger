@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "error_response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_type",
+    "error_kind",
+    "message",
+    "exit_code"
+  ],
+  "properties": {
+    "report_type": {
+      "const": "error_response"
+    },
+    "error_kind": {
+      "enum": [
+        "configuration",
+        "schema",
+        "input",
+        "internal"
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "exit_code": {
+      "enum": [
+        2,
+        3,
+        4
+      ]
+    }
+  }
+}

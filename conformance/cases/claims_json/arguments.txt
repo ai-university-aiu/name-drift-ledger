@@ -1,0 +1,7 @@
+claims
+--path
+conformance/inputs/claims.md
+--output_format
+json
+--evaluation_date
+2026-12-24

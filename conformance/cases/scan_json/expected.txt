@@ -1,0 +1,103 @@
+1
+{
+  "report_type": "scan_report",
+  "tool_version": "0.1.0",
+  "evaluation_date": "2026-12-24",
+  "table": {
+    "table_version": "test-1",
+    "as_of_date": "2026-12-24",
+    "signature_status": "not_checked"
+  },
+  "files_scanned": 2,
+  "files_skipped": [],
+  "findings": [
+    {
+      "location": "conformance/inputs/project/deploy.sh",
+      "line": 2,
+      "column": 1,
+      "matched_text": "gsutil",
+      "classification": "retirement_announced",
+      "entry_identifiers": [
+        "gsutil"
+      ],
+      "replacements": [
+        "gcloud storage"
+      ],
+      "retirement_dates": [
+        "2027-03-31"
+      ],
+      "source_links": [
+        "https://example.org/gsutil"
+      ]
+    },
+    {
+      "location": "conformance/inputs/project/notes.md",
+      "line": 1,
+      "column": 8,
+      "matched_text": "Amazon SageMaker",
+      "classification": "renamed",
+      "entry_identifiers": [
+        "sagemaker"
+      ],
+      "replacements": [
+        "Amazon SageMaker AI"
+      ],
+      "retirement_dates": [
+        "2024-12-03"
+      ],
+      "source_links": [
+        "https://example.org/sagemaker"
+      ]
+    },
+    {
+      "location": "conformance/inputs/project/notes.md",
+      "line": 2,
+      "column": 14,
+      "matched_text": "Azure AD",
+      "classification": "renamed",
+      "entry_identifiers": [
+        "azure_ad"
+      ],
+      "replacements": [
+        "Microsoft Entra ID"
+      ],
+      "retirement_dates": [
+        "2023-07-11"
+      ],
+      "source_links": [
+        "https://example.org/entra"
+      ]
+    },
+    {
+      "location": "conformance/inputs/project/notes.md",
+      "line": 3,
+      "column": 6,
+      "matched_text": "Studio",
+      "classification": "ambiguous",
+      "entry_identifiers": [
+        "studio_one",
+        "studio_two"
+      ],
+      "replacements": [
+        "Studio Classic",
+        "a notebook"
+      ],
+      "retirement_dates": [
+        "2024-01-01",
+        "2024-01-01"
+      ],
+      "source_links": [
+        "https://example.org/one",
+        "https://example.org/two"
+      ]
+    }
+  ],
+  "ignored": [
+    {
+      "location": "conformance/inputs/project/deploy.sh",
+      "line": 3,
+      "matched_text": "gsutil",
+      "reason": "shown as the old form"
+    }
+  ]
+}

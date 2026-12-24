@@ -1,0 +1,69 @@
+name_drift_ledger: A Table Driven Check for Renamed Cloud Services and Undated Claims
+
+Author: D. R. Dison, Founder of AIU (Artificial Intelligence University). Creator and Owner of PrologAI and Mentova. Open Researcher and Contributor ID (ORCID): 0009-0001-9246-5758. (https://www.linkedin.com/in/d-r-dison/)
+
+SUMMARY
+
+Cloud services and command line tools are renamed or retired, while scripts, runbooks, model cards and study notes keep the old words.
+
+name_drift_ledger is a small program that compares text files with a versioned table of such changes, and checks that claims which an author has marked as able to go stale carry a date and a source.
+
+It uses exact string and date matching, with no statistics and no learned model.
+
+THE PROBLEM
+
+A script that calls a legacy storage command keeps working until the day it stops being shipped.
+
+A note that says a service cannot currently do something is true when written and gives a later reader no way to tell how old it is.
+
+RELATED WORK
+
+The searches made before building found stalecheck, which reports old statements that carry words such as "as of", and Vale, a prose linter in which a user can write word substitution rules.
+
+They also found tools tied to one vendor or one system, such as a Microsoft PowerShell command scanner and Pluto for Kubernetes interface versions.
+
+None of the pages read showed a table of renames with dates and source links used to scan and to list services across a repository, together with a rule that a marked claim carries a source.
+
+The search was limited and such a tool may exist.
+
+A team that needs only word substitution or only old date reporting can use the tools named above.
+
+HOW IT WORKS
+
+The table is a JSON file in which each entry has an old name, the kind of change, a date, a source link and, usually, a new name.
+
+The table is refused if a key is repeated, a field is unknown, a source link is not a secure web address, or two entries share an old name without both being marked ambiguous.
+
+An optional Ed25519 signature over the exact file bytes can be checked with a public key that the user supplies.
+
+Names are matched as whole words, runs of spaces count as one space, and an old name that sits inside a correct current name is not reported.
+
+An ambiguous name is reported with every candidate and none is chosen.
+
+A comment marker with a written reason suppresses a deliberate mention, and the suppression appears in the report.
+
+A claim is marked with the word volatile_claim followed by an as-of date and a source in round brackets, and the program reports a missing tag, a bad or future date, and an age over the limit.
+
+WHAT WAS BUILT AND MEASURED
+
+Version 0.1.0 is written in Rust under the Apache-2.0 license.
+
+With the default features 25 tests pass, and with all features and local storage emulators 29 tests pass; the 10 conformance cases were recorded from the program's output and guard against change only.
+
+One run over 1000 generated files of 66001000 bytes in total took 1.26 seconds on one Linux computer; this is a single small measurement and not a benchmark.
+
+The starter table has 6 entries and is an example.
+
+WHAT IT DOES NOT DO
+
+It does not rewrite files, track package versions, decide whether a claim is true, find unmarked claims, or find a name split across two lines.
+
+Its value depends on someone keeping the table correct, and the report prints the table version and date so that a reader can judge that.
+
+The cloud storage adapters were tried only against free emulators, Google writes are untested, and no real cloud was used.
+
+AVAILABILITY
+
+The code is at https://github.com/ai-university-aiu/name-drift-ledger.
+
+Copyright (C) 2026 by D. R. Dison (LinkedIn) All rights reserved. No part of this work may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, or otherwise, without the prior written permission of the publisher, D. R. Dison, except as provided by U.S. Copyright Law or for the use of brief quotations in a review. Acknowledgment: This work was produced with the aid of various technological tools, including Work Processing Tools (WPT), Desktop Publishing Tools (DPT), Image Processing Tools (IPT), and Artificial Intelligence Tools (AIT).

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "validate_report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_type",
+    "tool_version",
+    "table",
+    "entry_count"
+  ],
+  "properties": {
+    "report_type": {
+      "const": "validate_report"
+    },
+    "tool_version": {
+      "type": "string"
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table_version",
+        "as_of_date",
+        "signature_status"
+      ],
+      "properties": {
+        "table_version": {
+          "type": "string"
+        },
+        "as_of_date": {
+          "type": "string"
+        },
+        "signature_status": {
+          "enum": [
+            "verified",
+            "not_checked"
+          ]
+        }
+      }
+    },
+    "entry_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

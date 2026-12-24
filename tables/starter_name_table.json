@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "table_version": "starter-2026.12.24",
+  "as_of_date": "2026-12-24",
+  "entries": [
+    {
+      "entry_identifier": "amazon_elasticsearch_service",
+      "old_name": "Amazon Elasticsearch Service",
+      "new_name": "Amazon OpenSearch Service",
+      "change_kind": "renamed",
+      "retirement_date": "2021-09-08",
+      "source_link": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/rename.html",
+      "provider": "amazon_web_services"
+    },
+    {
+      "entry_identifier": "amazon_kinesis_data_firehose",
+      "old_name": "Amazon Kinesis Data Firehose",
+      "new_name": "Amazon Data Firehose",
+      "change_kind": "renamed",
+      "retirement_date": "2024-02-09",
+      "source_link": "https://aws.amazon.com/about-aws/whats-new/2024/02/amazon-data-firehose-formerly-kinesis-data-firehose/",
+      "provider": "amazon_web_services"
+    },
+    {
+      "entry_identifier": "amazon_web_services_single_sign_on",
+      "old_name": "AWS Single Sign-On",
+      "new_name": "AWS IAM Identity Center",
+      "change_kind": "renamed",
+      "retirement_date": "2022-07-26",
+      "source_link": "https://aws.amazon.com/about-aws/whats-new/2022/07/aws-single-sign-on-aws-sso-now-aws-iam-identity-center/",
+      "provider": "amazon_web_services"
+    },
+    {
+      "entry_identifier": "azure_active_directory",
+      "old_name": "Azure Active Directory",
+      "new_name": "Microsoft Entra ID",
+      "change_kind": "renamed",
+      "retirement_date": "2023-07-11",
+      "source_link": "https://learn.microsoft.com/en-us/entra/fundamentals/new-name",
+      "provider": "microsoft_azure",
+      "allowed_phrases": [
+        "Azure Active Directory B2C",
+        "Azure Active Directory Graph",
+        "Azure Active Directory Authentication Library",
+        "Azure Active Directory PowerShell"
+      ]
+    },
+    {
+      "entry_identifier": "azure_ad",
+      "old_name": "Azure AD",
+      "new_name": "Microsoft Entra ID",
+      "change_kind": "renamed",
+      "retirement_date": "2023-07-11",
+      "source_link": "https://learn.microsoft.com/en-us/entra/fundamentals/new-name",
+      "provider": "microsoft_azure",
+      "allowed_phrases": [
+        "Azure AD B2C",
+        "Azure AD Graph",
+        "Azure AD Authentication Library",
+        "Azure AD PowerShell",
+        "Azure AD Sync"
+      ]
+    },
+    {
+      "entry_identifier": "gsutil_command",
+      "old_name": "gsutil",
+      "new_name": "gcloud storage",
+      "change_kind": "command_replaced",
+      "retirement_date": "2027-03-31",
+      "source_link": "https://docs.cloud.google.com/storage/docs/gsutil",
+      "provider": "google_cloud",
+      "note": "The source says gsutil leaves the Google Cloud CLI installation package after March 2027; this date is the last day of that month."
+    }
+  ]
+}

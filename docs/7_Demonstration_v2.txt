@@ -1,0 +1,63 @@
+Repository: name-drift-ledger - Version 2 - 2026-12-24
+
+DEMONSTRATION
+
+This document shows real commands and the output they produced at version 0.1.0.
+
+The folder named demonstration holds a script upload.sh that calls gsutil, and a note model_card.md with one mention of Azure AD and two marked claims.
+
+The table is a copy of tables/starter_name_table.json named names.json.
+
+CHECK THE TABLE
+
+The command is: name_drift_ledger validate --table names.json
+
+The output is:
+
+table accepted: 6 entries, version starter-2026.12.24, dated 2026-12-24, signature not_checked
+
+The exit code is 0.
+
+FIND OLD NAMES
+
+The command is: name_drift_ledger scan --table names.json --path demonstration --evaluation_date 2026-12-24
+
+The output, with the long source links shortened, is:
+
+demonstration/model_card.md:1:14: renamed: "Azure AD" -> Microsoft Entra ID (changed 2023-07-11, source link)
+
+demonstration/upload.sh:2:1: retirement_announced: "gsutil" -> gcloud storage (changed 2027-03-31, source link)
+
+files scanned: 2, files skipped: 0
+
+findings: 2, table starter-2026.12.24 dated 2026-12-24 (signature not_checked), evaluated on 2026-12-24
+
+The exit code is 1.
+
+LIST SERVICES
+
+The command is: name_drift_ledger inventory --table names.json --path demonstration --evaluation_date 2026-12-24
+
+The output begins:
+
+Microsoft Entra ID: outdated (current 0, outdated 1) in demonstration/model_card.md
+
+gcloud storage: outdated (current 0, outdated 1) in demonstration/upload.sh
+
+The exit code is 1.
+
+CHECK THE CLAIMS
+
+The command is: name_drift_ledger claims --path demonstration --maximum_age_days 365 --evaluation_date 2026-12-24
+
+The output is:
+
+demonstration/model_card.md:2:41: stale (663 days old)
+
+demonstration/model_card.md:3:34: untagged
+
+files scanned: 2, files skipped: 0
+
+claims checked: 2, findings: 2, limit 365 days, evaluated on 2026-12-24
+
+The exit code is 1.

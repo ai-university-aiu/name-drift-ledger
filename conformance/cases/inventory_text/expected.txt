@@ -1,0 +1,7 @@
+1
+Amazon SageMaker AI: outdated (current 1, outdated 1) in conformance/inputs/project/notes.md
+Microsoft Entra ID: outdated (current 0, outdated 1) in conformance/inputs/project/notes.md
+Studio: outdated (current 0, outdated 1) in conformance/inputs/project/notes.md
+gcloud storage: outdated (current 0, outdated 1) in conformance/inputs/project/deploy.sh
+files scanned: 2, files skipped: 0
+table test-1 dated 2026-12-24 (signature not_checked), evaluated on 2026-12-24

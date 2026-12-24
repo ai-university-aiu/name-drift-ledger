@@ -1,0 +1,2 @@
+2
+{"error_kind":"schema","exit_code":2,"message":"the JSON document is not acceptable: the key \"table_version\" is repeated at line 1 column 64","report_type":"error_response"}

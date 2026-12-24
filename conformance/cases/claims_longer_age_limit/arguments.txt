@@ -1,0 +1,7 @@
+claims
+--path
+conformance/inputs/claims.md
+--maximum_age_days
+1000
+--evaluation_date
+2026-12-24

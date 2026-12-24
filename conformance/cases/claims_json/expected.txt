@@ -1,0 +1,31 @@
+1
+{
+  "report_type": "claims_report",
+  "tool_version": "0.1.0",
+  "evaluation_date": "2026-12-24",
+  "maximum_age_days": 365,
+  "files_scanned": 1,
+  "files_skipped": [],
+  "claims_checked": 3,
+  "findings": [
+    {
+      "location": "conformance/inputs/claims.md",
+      "line": 1,
+      "column": 31,
+      "classification": "stale",
+      "as_of": "2025-01-01",
+      "source": "https://example.org/export",
+      "age_days": 722
+    },
+    {
+      "location": "conformance/inputs/claims.md",
+      "line": 2,
+      "column": 28,
+      "classification": "untagged",
+      "as_of": null,
+      "source": null,
+      "age_days": null
+    }
+  ],
+  "ignored": []
+}

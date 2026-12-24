@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "claims_report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_type",
+    "tool_version",
+    "evaluation_date",
+    "files_scanned",
+    "files_skipped",
+    "maximum_age_days",
+    "claims_checked",
+    "findings",
+    "ignored"
+  ],
+  "properties": {
+    "report_type": {
+      "const": "claims_report"
+    },
+    "tool_version": {
+      "type": "string"
+    },
+    "evaluation_date": {
+      "type": "string"
+    },
+    "files_scanned": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "files_skipped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "location",
+          "reason"
+        ],
+        "properties": {
+          "location": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "maximum_age_days": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "claims_checked": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "location",
+          "line",
+          "column",
+          "classification",
+          "as_of",
+          "source",
+          "age_days"
+        ],
+        "properties": {
+          "location": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "column": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "classification": {
+            "enum": [
+              "untagged",
+              "unclosed_marker",
+              "missing_as_of",
+              "invalid_date",
+              "future_date",
+              "stale",
+              "missing_source"
+            ]
+          },
+          "as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "age_days": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "ignored": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "location",
+          "line",
+          "matched_text",
+          "reason"
+        ],
+        "properties": {
+          "location": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "matched_text": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

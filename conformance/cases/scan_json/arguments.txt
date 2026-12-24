@@ -1,0 +1,9 @@
+scan
+--table
+conformance/inputs/names.json
+--path
+conformance/inputs/project
+--output_format
+json
+--evaluation_date
+2026-12-24
