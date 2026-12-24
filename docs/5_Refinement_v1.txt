@@ -1,0 +1,59 @@
+Repository: name-drift-ledger - Version 1 - 2026-12-24
+
+REFINEMENT
+
+This document says how the tool will be tested and hardened.
+
+TEST FIRST
+
+Each behaviour gets a test that is run and seen to fail before the code that satisfies it is written.
+
+THE TWO SCHOOLS
+
+The London School of test-driven development tests one part at a time with stand-ins, called mocks, for its neighbours.
+
+The Chicago School tests real parts working together and looks at the results.
+
+Both are used.
+
+• London tests: a recording stand-in for the storage door shows that an oversized or unreadable object is handled, that the table is read before any document, and that the output is written once.
+
+• Chicago tests: real table, real files and real commands, checking findings, lines, columns and exit codes.
+
+• Property tests: randomly generated text must never make the program stop abruptly, a current name must never be reported as old, and two runs must agree.
+
+• Conformance tests: a fixed set of inputs with exact expected outputs, replayed byte for byte.
+
+CASES THAT MUST BE COVERED
+
+• A new name that contains the old name.
+
+• Overlapping old names.
+
+• An ambiguous name.
+
+• A retirement date in the future.
+
+• A signed table that was altered by one byte.
+
+• Repeated keys, unknown fields and oversized inputs.
+
+• Binary and badly encoded files.
+
+• Claim ages exactly at the limit and one day over.
+
+QUALITY GATES
+
+cargo test passes with the default features and with all features.
+
+cargo clippy, the Rust advice checker, reports no warning.
+
+Every line of Rust has an English Readable Code comment above it.
+
+RISKS
+
+• The table goes out of date; the report prints its version and date so a reader can judge.
+
+• A name that is also an ordinary word causes false reports; the ignore markers and the exclusions answer this.
+
+• A name split across two lines is missed; this is stated as a limit.

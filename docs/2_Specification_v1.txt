@@ -1,0 +1,141 @@
+Repository: name-drift-ledger - Version 1 - 2026-12-24
+
+SPECIFICATION
+
+This document is the Product Requirements Document of name_drift_ledger.
+
+Each requirement has a whole-word label and a priority on the MoSCoW scale, which sorts needs into Must have, Should have, Could have, and Won't have this time.
+
+SCOPE OF VERSION 0.1.0
+
+Version 0.1.0 contains every Must have and Should have requirement below.
+
+COMMANDS
+
+• name_drift_ledger scan --table names.json --path repository_folder
+
+• name_drift_ledger claims --path documents_folder --maximum_age_days 365
+
+• name_drift_ledger inventory --table names.json --path repository_folder
+
+• name_drift_ledger validate --table names.json
+
+Optional settings are --public_key, --signature, --exclude_name (may be repeated), --evaluation_date, --output_format (text or json) and --out.
+
+The evaluation date is the day the report is judged against, and it defaults to the current day in Coordinated Universal Time (UTC).
+
+EXIT CODES
+
+• 0 means clean.
+
+• 1 means a stale or deprecated name or a stale or badly tagged claim was found.
+
+• 2 means a configuration or schema error, including a table that cannot be read.
+
+• 3 means an input to be scanned cannot be read, or nothing readable was found.
+
+• 4 means an internal error.
+
+THE NAME TABLE
+
+The table is a JavaScript Object Notation (JSON) file, which is a plain text format for structured data.
+
+It has schema_version (the number 1), table_version (text), as_of_date (a date) and entries (a list).
+
+Each entry has entry_identifier, old_name, change_kind, retirement_date and source_link.
+
+change_kind is renamed, retired or command_replaced.
+
+new_name is required for renamed and command_replaced, and optional for retired.
+
+replacement is optional advice text, and it defaults to new_name.
+
+retirement_date is the day the old name was or will be retired, written as year, month and day.
+
+source_link is a web address beginning with https.
+
+The optional fields are provider, ignore_letter_case (default false), ambiguous (default false), allowed_phrases and note.
+
+allowed_phrases lists longer phrases that contain the old name and are still correct, such as "Azure AD B2C".
+
+REQUIREMENTS FOR THE TABLE
+
+• requirement_strict_table (Must): an unknown field, a repeated JSON key, a missing required field, a bad date, a source link without https, a repeated entry_identifier or an empty name is a schema error.
+
+• requirement_ambiguous_names (Must): two entries may share an old_name only when both are marked ambiguous.
+
+• requirement_table_signature (Should): with --public_key and --signature, the program verifies an Ed25519 signature over the exact bytes of the table file, and refuses the table with exit code 2 when it does not verify. Ed25519 is a widely used method of digital signing.
+
+• requirement_table_size (Must): a table larger than 4 mebibytes or with more than 20000 entries is refused.
+
+REQUIREMENTS FOR SCANNING
+
+• requirement_whole_word (Must): a name matches only when the character before and after it is not a letter, a digit or an underscore.
+
+• requirement_flexible_spaces (Must): a run of spaces or tabs in the text matches one space in a name.
+
+• requirement_longest_match (Must): when matches overlap, the longest is reported.
+
+• requirement_current_name_guard (Must): an old name that lies inside the new_name or an allowed_phrase of the same entry is not reported.
+
+• requirement_location (Must): each finding gives the file, line, column, matched text, classification, replacements, retirement date and source links.
+
+• requirement_future_retirement (Must): when the retirement date is after the evaluation date, the classification is retirement_announced.
+
+• requirement_ambiguous_report (Must): an ambiguous name is reported as ambiguous with every candidate, and none is presented as the certain replacement.
+
+• requirement_ignore_marker (Must): name_drift_ignore(reason) on a line, or name_drift_ignore_next_line(reason) on the line above, suppresses the findings of that line and records the reason; a marker with an empty reason suppresses nothing.
+
+• requirement_table_printed (Must): every report prints the table version and date.
+
+• requirement_skips_listed (Must): binary files, files that are not valid UTF-8 (the most common text encoding), and files over 5 mebibytes are listed as skipped with the reason.
+
+• requirement_walk (Must): folders named .git, target and node_modules are not entered, links to other places are not followed, and the table file itself is not scanned.
+
+• requirement_bounds (Must): more than 200000 files or more than 1 gibibyte of text ends the run with exit code 3.
+
+• requirement_inventory (Should): the inventory command lists each service in the table that the files mention, with counts of current and outdated mentions and the files, and ends with exit code 1 when any mention is outdated.
+
+REQUIREMENTS FOR CLAIMS
+
+A claim is marked by the word volatile_claim followed by tags in round brackets, for example volatile_claim(as_of=2026-12-01; source=https://example.org/page).
+
+• requirement_claim_tags (Must): a mark without brackets is untagged, and a mark without as_of or without source is reported.
+
+• requirement_claim_dates (Must): a date that is not a real day is invalid_date, and a date after the evaluation date is future_date.
+
+• requirement_claim_age (Must): a claim whose age in days is greater than maximum_age_days is stale; the default is 365.
+
+• requirement_claim_unclosed (Must): an opening bracket with no closing bracket on the same line is reported.
+
+• The ignore markers apply to claims in the same way.
+
+QUALITY REQUIREMENTS
+
+• requirement_deterministic (Must): the same input and evaluation date give the same bytes.
+
+• requirement_no_network_by_default (Must): the default build makes no network connection.
+
+• requirement_cloud_locations (Should): with the optional cargo feature cloud_storage, the table, the scan path and the output may be gs://, s3:// or abfss:// locations.
+
+• requirement_published_schemas (Must): the table and every report have a published JSON schema.
+
+• requirement_standalone (Must): no code is shared with other tools, and the license is Apache-2.0.
+
+WON'T HAVE THIS TIME
+
+• Rewriting files.
+
+• Names split across two lines.
+
+• Fetching source links.
+
+• Libraries for other programming languages, and a web service form.
+
+FOLDED IN FEATURES
+
+The proposal entry marks no feature as folded in.
+
+TRACE TO PRINCIPLES
+
+principle_never_skip_silently is met by requirement_skips_listed, principle_every_verdict_has_a_source by requirement_location, and principle_author_decides by requirement_claim_tags.

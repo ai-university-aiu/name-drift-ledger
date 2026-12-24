@@ -1,0 +1,23 @@
+Repository: name-drift-ledger - Version 1 - 2026-12-24
+
+DEMONSTRATION
+
+This document is the plan for showing the tool, and nothing in it has been run because nothing is built yet.
+
+THE STORY
+
+A small folder holds a script that calls gsutil and a note that says a service "cannot currently" export a model.
+
+STEPS TO SHOW
+
+• Check the table with: name_drift_ledger validate --table names.json
+
+• Find old names with: name_drift_ledger scan --table names.json --path demonstration
+
+• List services with: name_drift_ledger inventory --table names.json --path demonstration
+
+• Check the claims with: name_drift_ledger claims --path demonstration --maximum_age_days 365
+
+WHAT THE VIEWER SHOULD SEE
+
+Each finding names a file, a line and a source link, and each command ends with the exit code that matches what it found.

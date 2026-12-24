@@ -1,0 +1,71 @@
+Repository: name-drift-ledger - Version 1 - 2026-12-24
+
+ARCHITECTURE
+
+This document describes the parts of name_drift_ledger and how they connect.
+
+THE SHAPE
+
+One Rust library holds all the logic, and one small program file starts it.
+
+A crate is the Rust word for a package of code, and this repository holds one crate.
+
+THE MODULES
+
+• command_line reads the arguments, calls the other modules and sets the exit code.
+
+• error_model defines the error kinds and their exit codes.
+
+• strict_json parses JSON and refuses repeated keys.
+
+• calendar_date checks dates and counts days between them.
+
+• name_table loads, checks and verifies the table.
+
+• name_matcher finds names in one line.
+
+• ignore_marker reads the two ignore markers.
+
+• scanner produces name findings.
+
+• claims produces claim findings.
+
+• inventory produces the service list.
+
+• document_walker collects the files under a path, applying the limits.
+
+• storage_adapter is the one door to reading and writing, with a local form.
+
+• cloud_storage is the optional form of that door for gs, s3 and abfss addresses.
+
+• report_writer turns a report into JSON or text.
+
+THE BOUNDARY
+
+An adapter is a thin piece of code that translates between the tool's own interface and one platform.
+
+The core never calls a cloud library, and only cloud_storage does.
+
+THE DATA
+
+• name_table.schema.json describes the table.
+
+• scan_report.schema.json, claims_report.schema.json, inventory_report.schema.json and validate_report.schema.json describe the reports.
+
+• error_response.schema.json describes the error written to standard error.
+
+OUTSIDE LIBRARIES
+
+clap reads arguments, serde and serde_json handle JSON, aho-corasick finds many strings in one pass, ed25519-dalek verifies signatures, and object_store, with tokio, is used only by the optional cloud feature.
+
+TRUST
+
+The table and the scanned files are treated as untrusted data.
+
+Nothing in them is ever executed.
+
+A signature protects the table only when the public key reaches the user by a separate, trusted path.
+
+PLATFORMS
+
+The program is one file with no runtime to install, so it runs on a laptop, a build service on Google Cloud, Amazon Web Services or Azure, or any server.

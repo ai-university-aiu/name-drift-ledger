@@ -1,0 +1,137 @@
+Repository: name-drift-ledger - Version 1 - 2026-12-24
+
+DEFINITION
+
+This document is the Vision Document of name_drift_ledger, written in the Definition phase of the Definition, Specification, Pseudocode, Architecture, Refinement, Completion, and Demonstration (DSPARCD) method.
+
+A phase is one stage of that method, and each phase produces one written document.
+
+THE ESSENCE IN ONE SENTENCE
+
+name_drift_ledger reads one versioned table of renamed and retired cloud service names and commands, reports every place a project still uses an old one, and reports every author-marked time-sensitive claim that has no date, has no source, or is too old.
+
+A time-sensitive claim is a statement that was true on one day and may stop being true, such as "this model cannot currently be exported".
+
+Author-marked means that a person put a short tag next to the claim to say that it can go stale.
+
+THE GAP IN ONE SENTENCE
+
+No free tool that the searches found reads one versioned table of renamed and retired cloud service names and commands, each with a retirement date and a source link, to report every use and an inventory across a repository, or requires author-marked time-sensitive claims to carry both an as-of date and a source.
+
+WHAT IT IS
+
+• A small command line program and library written in the Rust programming language.
+
+• A matcher that compares plain text with a table, using exact strings and whole-word boundaries, with no statistics and no model.
+
+• A checker of claim tags, which compares a date in a tag with the evaluation date.
+
+• A validator for the table itself, so that a poor or altered table is refused.
+
+WHAT IT IS NOT
+
+• It does not rewrite any file.
+
+• It does not track software package versions.
+
+• It does not decide whether a claim is true.
+
+• It does not find time-sensitive claims that nobody marked.
+
+• It does not check web links.
+
+• It is not a general prose style checker.
+
+WHO IT IS FOR
+
+• Machine learning engineers and platform teams whose scripts name services that have been renamed.
+
+• Compliance auditors who read model cards and runbooks, where a runbook is a written list of steps for operating a system.
+
+• Technical writers, learners and textbook authors.
+
+THE PROBLEM
+
+Cloud services and libraries are renamed or retired, so scripts, runbooks, model cards, study notes and audit records name things that no longer exist.
+
+Statements about limits and abilities go stale with no date and no source.
+
+A small example: a script still calls the old storage command gsutil, and a note says that a service "cannot currently" export a model, with no date.
+
+GUIDING PRINCIPLES
+
+• principle_same_input_same_answer - the same files, table and evaluation date produce the same report.
+
+• principle_never_skip_silently - every file that was not read is listed with the reason.
+
+• principle_every_verdict_has_a_source - every name finding carries the source link of its table entry.
+
+• principle_author_decides - the tool never guesses which sentence is a claim.
+
+• principle_every_platform_equal - it runs on open source systems, Google Cloud, Amazon Web Services and Microsoft Azure, and requires none of them.
+
+• principle_stand_alone - it shares no code with any other tool.
+
+PRIOR-ART RECORD
+
+Prior art means existing work that already does all or part of a job.
+
+The first proposal pass ran four searches and opened four pages, one of which failed to load.
+
+The recheck on 2026-12-24 ran the searches below.
+
+• "scanner for deprecated or renamed cloud service names in repository alias table GitHub tool".
+
+• "lint documentation for stale claims as of date and source annotation checker max age".
+
+• "Vale style rule renamed product terminology substitution AWS Azure Google Cloud rebrand list open source".
+
+• "endoflife.date scanner detect retired managed services in Terraform CloudFormation deprecation inventory".
+
+• "Renovate Dependabot deprecation of cloud service names, formerly known as, markdown".
+
+• "service names rename checker AWS Azure GCP old name new name JSON dataset scan docs and code".
+
+PAGES OPENED AND READ
+
+• stalecheck (github.com/Allan-Nava/stalecheck): MIT license, release date not shown, a benchmark dated 2026-09-28; it reports facts marked with words such as "as of" or "verified" that are older than 180 days; the page does not say that it requires a source, and it does not mention service renames.
+
+• Vale substitution rules (docs.vale.sh/checks/substitution): a mature prose linter, where a linter is a program that warns about style problems; a user can write word pairs, and the page shows no per-entry date or source link. The license and latest release of Vale were seen only in search results and are UNVERIFIED.
+
+• CloudCaptain issue 153 (github.com/nomadicmehul/CloudCaptain/issues/153): a script inside one course repository that reports retired cloud names from a JSON file; it is tied to that repository, and no license is stated on the page.
+
+• M365DeprecationScanner (github.com/matejpaunovski/M365DeprecationScanner): MIT, finds retired Microsoft PowerShell commands in scripts only; tied to one vendor.
+
+• Pluto (github.com/FairwindsOps/pluto): Apache-2.0, finds removed Kubernetes interface versions only.
+
+• AWS Service Renames Reference (hidekazu-konishi.com): a hand-written article listing 25 renames, all rights reserved, not a data file and not a scanner.
+
+Seen only in search results and UNVERIFIED: eol-check, doneram, Xeol, and a Microsoft freshness script.
+
+VERDICT
+
+PARTIAL.
+
+A team that only wants word substitution in prose can write Vale rules, and a team that only wants old dated statements reported can use stalecheck.
+
+Neither page shows a shared table with retirement dates and source links, an inventory, or a rule that a marked claim must carry a source.
+
+The age check on a marked claim overlaps with stalecheck and is kept only as part of the tag rule.
+
+The search coverage of small GitHub scripts is limited, so a tool may exist that was not found.
+
+OPEN QUESTIONS FOR THE OWNER
+
+• Should this stay a separate tool, or become rule files for Vale plus a change offered to stalecheck? The default in these documents is to build the separate tool.
+
+• Who keeps the table current? The default is that each user owns their own table, and the shipped starter table is a small example that is not complete.
+
+SUCCESS MEASURES
+
+• Every old name planted in the test files is reported with its file, line and column.
+
+• A current name that contains an old name, such as "Amazon SageMaker AI", is not reported.
+
+• Every marked claim with a missing date, a missing source or an old date is reported.
+
+• Two runs on the same input produce identical bytes.
