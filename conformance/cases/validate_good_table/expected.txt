@@ -1,0 +1,2 @@
+0
+table accepted: 6 entries, version test-1, dated 2026-12-24, signature not_checked

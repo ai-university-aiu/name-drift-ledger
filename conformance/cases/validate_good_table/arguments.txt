@@ -1,0 +1,3 @@
+validate
+--table
+conformance/inputs/names.json

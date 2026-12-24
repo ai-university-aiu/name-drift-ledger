@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "inventory_report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_type",
+    "tool_version",
+    "evaluation_date",
+    "files_scanned",
+    "files_skipped",
+    "table",
+    "services"
+  ],
+  "properties": {
+    "report_type": {
+      "const": "inventory_report"
+    },
+    "tool_version": {
+      "type": "string"
+    },
+    "evaluation_date": {
+      "type": "string"
+    },
+    "files_scanned": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "files_skipped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "location",
+          "reason"
+        ],
+        "properties": {
+          "location": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table_version",
+        "as_of_date",
+        "signature_status"
+      ],
+      "properties": {
+        "table_version": {
+          "type": "string"
+        },
+        "as_of_date": {
+          "type": "string"
+        },
+        "signature_status": {
+          "enum": [
+            "verified",
+            "not_checked"
+          ]
+        }
+      }
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "service",
+          "status",
+          "current_mentions",
+          "outdated_mentions",
+          "files"
+        ],
+        "properties": {
+          "service": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "current",
+              "outdated"
+            ]
+          },
+          "current_mentions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "outdated_mentions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+Repository: name-drift-ledger - Version 2 - 2026-12-24
+
+COMPLETION
+
+This document reports the honest status of name_drift_ledger at version 0.1.0, and it reports only what was run.
+
+WHAT EXISTS TODAY
+
+• A Rust crate with a library and a command line program, with the commands scan, claims, inventory and validate.
+
+• Seven published JSON schemas in the schemas folder.
+
+• A starter table of 6 entries in the tables folder, each with a source link to the provider's own page, checked on 2026-12-24; it is a small example and not a complete list.
+
+• Optional cloud storage for gs, s3 and abfss addresses behind the cargo feature cloud_storage.
+
+HOW IT WAS TESTED
+
+• cargo test with the default features: 25 tests, all passed, made of 17 Chicago style tests, 4 London style tests, 3 property tests and 1 conformance replay of 10 cases.
+
+• cargo test with all features and EMULATOR_TESTS set to 1: 29 tests, all passed, which adds 1 address test and 3 emulator tests.
+
+• cargo clippy with all targets, with and without all features: no warning.
+
+• Comment coverage: a script counted 1061 lines of Rust code, including tests, and found none without an English Readable Code comment above it; it cannot judge whether a comment is a good one.
+
+• A table signed with the openssl program verified.
+
+TEST FIRST RECORD
+
+The first 14 Chicago, 4 London and 3 property tests were run against empty stubs and all 21 failed before the code was written.
+
+The 4 cloud tests failed against stubs before the cloud code was written, and passed on the first run afterwards.
+
+Two later defects were written as tests that failed first: the inventory counted suppressed and ambiguous mentions wrongly, and a current name hid a partly overlapping old name.
+
+The test for a current name protecting a shorter old name passed before the change that it was written with.
+
+The conformance expected files were recorded from the program's own output and then read by eye, so they guard against change and are not independent proof.
+
+MEASUREMENT
+
+One run of the release build over 1000 generated files, 66001000 bytes and 1000000 lines, with the starter table took 1.26 seconds and reached 4272 kibibytes of memory on one Linux computer.
+
+COMPATIBILITY MATRIX
+
+• Open source Linux: tested on one computer.
+
+• macOS and Windows: not tested.
+
+• Amazon Web Services: tested against the emulator moto only, for reading, listing and writing; the real service is untested.
+
+• Microsoft Azure: tested against the emulator Azurite only, through its blob interface, for reading, listing and writing; the real service is untested.
+
+• Google Cloud: reading and listing tested against the emulator fake-gcs-server; writing is untested, because that emulator refuses the upload; the real service is untested.
+
+NOT BUILT
+
+• Libraries for other programming languages and a web service form.
+
+• A software bill of materials and signed releases.
+
+• Names split across two lines.
+
+KNOWN LIMITS
+
+• Only names listed in the table are found, and only marked claims are checked.
+
+• A table signature protects only when the public key reaches the user by a separate trusted path.
+
+• In a cloud folder, a failure to list is reported without the store's own detail.

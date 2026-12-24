@@ -1,0 +1,51 @@
+1
+{
+  "report_type": "inventory_report",
+  "tool_version": "0.1.0",
+  "evaluation_date": "2026-12-24",
+  "table": {
+    "table_version": "test-1",
+    "as_of_date": "2026-12-24",
+    "signature_status": "not_checked"
+  },
+  "files_scanned": 2,
+  "files_skipped": [],
+  "services": [
+    {
+      "service": "Amazon SageMaker AI",
+      "status": "outdated",
+      "current_mentions": 1,
+      "outdated_mentions": 1,
+      "files": [
+        "conformance/inputs/project/notes.md"
+      ]
+    },
+    {
+      "service": "Microsoft Entra ID",
+      "status": "outdated",
+      "current_mentions": 0,
+      "outdated_mentions": 1,
+      "files": [
+        "conformance/inputs/project/notes.md"
+      ]
+    },
+    {
+      "service": "Studio",
+      "status": "outdated",
+      "current_mentions": 0,
+      "outdated_mentions": 1,
+      "files": [
+        "conformance/inputs/project/notes.md"
+      ]
+    },
+    {
+      "service": "gcloud storage",
+      "status": "outdated",
+      "current_mentions": 0,
+      "outdated_mentions": 1,
+      "files": [
+        "conformance/inputs/project/deploy.sh"
+      ]
+    }
+  ]
+}

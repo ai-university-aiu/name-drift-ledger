@@ -1,0 +1,7 @@
+inventory
+--table
+conformance/inputs/names.json
+--path
+conformance/inputs/project
+--evaluation_date
+2026-12-24

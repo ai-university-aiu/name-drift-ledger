@@ -1,0 +1,8 @@
+{"schema_version":1,"table_version":"test-1","table_version":"x","as_of_date":"2026-12-24","entries":[
+{"entry_identifier":"firehose","old_name":"Amazon Kinesis Data Firehose","new_name":"Amazon Data Firehose","change_kind":"renamed","retirement_date":"2024-02-09","source_link":"https://example.org/firehose"},
+{"entry_identifier":"sagemaker","old_name":"Amazon SageMaker","new_name":"Amazon SageMaker AI","change_kind":"renamed","retirement_date":"2024-12-03","source_link":"https://example.org/sagemaker"},
+{"entry_identifier":"gsutil","old_name":"gsutil","new_name":"gcloud storage","change_kind":"command_replaced","retirement_date":"2027-03-31","source_link":"https://example.org/gsutil"},
+{"entry_identifier":"azure_ad","old_name":"Azure AD","new_name":"Microsoft Entra ID","change_kind":"renamed","retirement_date":"2023-07-11","source_link":"https://example.org/entra","allowed_phrases":["Azure AD B2C"]},
+{"entry_identifier":"studio_one","old_name":"Studio","new_name":"Studio Classic","change_kind":"renamed","retirement_date":"2024-01-01","source_link":"https://example.org/one","ambiguous":true},
+{"entry_identifier":"studio_two","old_name":"Studio","change_kind":"retired","replacement":"a notebook","retirement_date":"2024-01-01","source_link":"https://example.org/two","ambiguous":true}
+]}

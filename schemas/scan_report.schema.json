@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scan_report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_type",
+    "tool_version",
+    "evaluation_date",
+    "files_scanned",
+    "files_skipped",
+    "table",
+    "findings",
+    "ignored"
+  ],
+  "properties": {
+    "report_type": {
+      "const": "scan_report"
+    },
+    "tool_version": {
+      "type": "string"
+    },
+    "evaluation_date": {
+      "type": "string"
+    },
+    "files_scanned": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "files_skipped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "location",
+          "reason"
+        ],
+        "properties": {
+          "location": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table_version",
+        "as_of_date",
+        "signature_status"
+      ],
+      "properties": {
+        "table_version": {
+          "type": "string"
+        },
+        "as_of_date": {
+          "type": "string"
+        },
+        "signature_status": {
+          "enum": [
+            "verified",
+            "not_checked"
+          ]
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "location",
+          "line",
+          "column",
+          "matched_text",
+          "classification",
+          "entry_identifiers",
+          "replacements",
+          "retirement_dates",
+          "source_links"
+        ],
+        "properties": {
+          "location": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "column": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "matched_text": {
+            "type": "string"
+          },
+          "classification": {
+            "enum": [
+              "renamed",
+              "retired",
+              "command_replaced",
+              "retirement_announced",
+              "ambiguous"
+            ]
+          },
+          "entry_identifiers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "replacements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "retirement_dates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_links": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "ignored": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "location",
+          "line",
+          "matched_text",
+          "reason"
+        ],
+        "properties": {
+          "location": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "matched_text": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

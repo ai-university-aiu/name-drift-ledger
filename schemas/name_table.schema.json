@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "name_table",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "table_version",
+    "as_of_date",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "table_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entry_identifier",
+          "old_name",
+          "change_kind",
+          "retirement_date",
+          "source_link"
+        ],
+        "properties": {
+          "entry_identifier": {
+            "type": "string",
+            "minLength": 1
+          },
+          "old_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "new_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "change_kind": {
+            "enum": [
+              "renamed",
+              "retired",
+              "command_replaced"
+            ]
+          },
+          "retirement_date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "replacement": {
+            "type": "string"
+          },
+          "source_link": {
+            "type": "string",
+            "pattern": "^https://[^/\\s]\\S*$"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "ignore_letter_case": {
+            "type": "boolean"
+          },
+          "ambiguous": {
+            "type": "boolean"
+          },
+          "allowed_phrases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "change_kind": {
+              "enum": [
+                "renamed",
+                "command_replaced"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "new_name"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+1
+conformance/inputs/project/deploy.sh:2:1: retirement_announced: "gsutil" -> gcloud storage (changed 2027-03-31, https://example.org/gsutil)
+conformance/inputs/project/notes.md:1:8: renamed: "Amazon SageMaker" -> Amazon SageMaker AI (changed 2024-12-03, https://example.org/sagemaker)
+conformance/inputs/project/notes.md:2:14: renamed: "Azure AD" -> Microsoft Entra ID (changed 2023-07-11, https://example.org/entra)
+conformance/inputs/project/notes.md:3:6: ambiguous: "Studio" -> Studio Classic or a notebook (changed 2024-01-01, 2024-01-01, https://example.org/one, https://example.org/two)
+conformance/inputs/project/deploy.sh:3: ignored "gsutil": shown as the old form
+files scanned: 2, files skipped: 0
+findings: 4, table test-1 dated 2026-12-24 (signature not_checked), evaluated on 2026-12-24

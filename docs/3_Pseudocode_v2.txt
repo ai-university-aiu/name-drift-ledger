@@ -1,0 +1,149 @@
+Repository: name-drift-ledger - Version 2 - 2026-12-24
+
+PSEUDOCODE
+
+This document gives the algorithm of name_drift_ledger in English Readable Code (ERC), a notation that states logic as structured English sentences.
+
+It is a stand-alone specification, so it carries no Purpose clauses.
+
+THE COMMAND DISPATCHER
+
+Define a function called command_line_execute with parameter arguments that performs the following operations:
+
+If arguments cannot be understood, then return exit code two to the calling function.
+
+If the command name is equal to validate, then call the function name_table_load with the table settings and return the exit code of the result.
+
+If the command name is equal to scan or inventory, then call name_table_load first, and return exit code two on any failure.
+
+Call the function document_walker_collect with the path and the exclusions and store the result in collected.
+
+If collected holds no readable document, then return exit code three to the calling function.
+
+Call the function for the command with collected and store the result in report.
+
+Write report to the output in the chosen format.
+
+If report holds any finding, then return one to the calling function, otherwise return zero.
+
+End the function definition.
+
+LOADING THE TABLE
+
+Define a function called name_table_load with parameters table_location, key_location and signature_location that performs the following operations:
+
+Read the bytes of table_location, and if they cannot be read or are too large, then return a table error.
+
+If exactly one of key_location and signature_location is given, then return a configuration error.
+
+If both are given, then verify the signature over the exact table bytes, and return a table error if it fails.
+
+Call strict_json_parse on the bytes, which refuses repeated keys.
+
+Check every field of every entry against the rules of the Specification.
+
+If two entries share an old_name and either is not ambiguous, then return a schema error.
+
+Return the table to the calling function.
+
+End the function definition.
+
+MATCHING ONE LINE
+
+Define a function called name_matcher_find with parameters line and table that performs the following operations:
+
+Create collapsed_line by replacing every run of spaces and tabs in line with one space, and keep the original column of every character.
+
+Find every place in collapsed_line where an old_name, a new_name or an allowed_phrase stands between word boundaries.
+
+Remove every old_name match that lies inside a new_name or allowed_phrase match of its own entry, or inside a strictly longer one of any entry.
+
+Resolve old_name matches and new_name matches separately, each sorted by start and then by longest first.
+
+For each match, perform the following operations:
+
+If match starts before the end of the last kept match and does not cover the identical span, then skip it.
+
+Else if it covers the identical span, then add its entry to the last kept match.
+
+Otherwise, keep it as a new match.
+
+End the loop.
+
+Remove every kept new_name span that is identical to a kept old_name span.
+
+Return both kinds of kept match, ordered by position, to the calling function.
+
+End the function definition.
+
+SCANNING
+
+Define a function called scanner_scan with parameters documents, table and evaluation_date that performs the following operations:
+
+For each document, and for each line of the document, perform the following operations:
+
+Call ignore_marker_reason with the line and the line above and store the result in reason.
+
+For each match from name_matcher_find, perform the following operations:
+
+If reason is present, then record the match in ignored with the reason.
+
+Otherwise, classify the match and add a finding.
+
+End the loop.
+
+End the loop.
+
+Return the findings and ignored lists to the calling function.
+
+End the function definition.
+
+CLASSIFYING
+
+Define a function called scanner_classify with parameters entries and evaluation_date that performs the following operations:
+
+If any entry is ambiguous or there is more than one entry, then return ambiguous.
+
+Else if the retirement_date is after evaluation_date, then return retirement_announced.
+
+Otherwise, return the change_kind of the entry.
+
+End the function definition.
+
+CHECKING CLAIMS
+
+Define a function called claims_check_line with parameters line, evaluation_date and maximum_age_days that performs the following operations:
+
+For each place where the whole word volatile_claim stands in line, perform the following operations:
+
+If the next character is not an opening round bracket, then report untagged.
+
+Else if no matching closing bracket follows on the line, then report unclosed_marker.
+
+Otherwise, split the text between the brackets at semicolons into names and values.
+
+If as_of is missing or empty, then report missing_as_of.
+
+Else if as_of is not a real date, then report invalid_date.
+
+Else if as_of is after evaluation_date, then report future_date.
+
+Else if evaluation_date minus as_of in days is greater than maximum_age_days, then report stale.
+
+If source is missing or empty, then report missing_source.
+
+End the loop.
+
+End the function definition.
+
+INVENTORY
+
+Define a function called inventory_build with parameters documents and table that performs the following operations:
+
+Run the matcher over every line, counting old_name matches as outdated and new_name matches as current, and skip an old_name match that an ignore marker suppresses.
+
+Group the counts by the new_name of the entry, or by its old_name when it has no new_name or the old_name match is ambiguous.
+
+Return the groups that have at least one mention, sorted by name.
+
+End the function definition.

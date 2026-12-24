@@ -1,0 +1,5 @@
+scan
+--table
+conformance/inputs/names.json
+--path
+conformance/inputs/absent

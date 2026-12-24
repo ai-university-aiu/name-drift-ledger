@@ -1,0 +1,4 @@
+1
+conformance/inputs/claims.md:2:28: untagged
+files scanned: 1, files skipped: 0
+claims checked: 3, findings: 1, limit 1000 days, evaluated on 2026-12-24
